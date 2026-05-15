@@ -23,7 +23,7 @@ brew install --cask notunes
 defaults write digital.twisted.noTunes replacement "$HOME/Applications/ZoomMute.app"
 
 # Append noTunes to user Login Items for persistence across reboots
-osascript -e 'tell application "System Events" to make login item at end with properties {name: "noTunes", path: "/Applications/noTunes.app", hidden: false}'
+osascript -e 'tell application "System Events" to make new login item at end of login items with properties {name: "noTunes", path: "/Applications/noTunes.app", hidden: false}'
 
 # Initialize daemon for the current session
 open -a noTunes
