@@ -4,6 +4,7 @@
 cat << 'EOF' > /tmp/ZoomMute.applescript
 if application "zoom.us" is running then
     tell application "zoom.us" to activate
+    delay 0.2
     tell application "System Events"
         keystroke "a" using {shift down, command down}
     end tell
@@ -15,6 +16,7 @@ mkdir -p "$HOME/Applications"
 
 # Compile strictly in user-space to inherit proper POSIX ownership
 osacompile -o "$HOME/Applications/ZoomMute.app" /tmp/ZoomMute.applescript
+codesign --force --deep --sign - "$HOME/Applications/ZoomMute.app"
 
 # Install noTunes daemon via Homebrew
 brew install --cask notunes
